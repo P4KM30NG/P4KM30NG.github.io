@@ -67,11 +67,11 @@ ul {
   width: 100%;
   max-width: 1400px;
   margin: 0 auto;
-  padding: 12px 24px;
+  padding: 12px clamp(12px, 3vw, 24px);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: clamp(8px, 2vw, 16px);
 }
 
 .brand {
@@ -79,11 +79,12 @@ ul {
   align-items: center;
   gap: 12px;
   color: var(--text);
+  flex-shrink: 0;
 }
 
 .brand-logo {
-  height: 44px;
-  width: 44px;
+  height: clamp(34px, 8vw, 44px);
+  width: clamp(34px, 8vw, 44px);
   object-fit: contain;
   display: block;
   mix-blend-mode: screen;
@@ -98,16 +99,18 @@ ul {
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 22px;
-  flex-wrap: wrap;
+  gap: clamp(8px, 2.2vw, 22px);
+  flex-wrap: nowrap;
+  min-width: 0;
 }
 
 .nav-link {
-  font-size: 0.74rem;
+  font-size: clamp(0.56rem, 2.2vw, 0.74rem);
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: clamp(0.02em, 0.3vw, 0.12em);
   color: var(--text-muted);
+  white-space: nowrap;
 }
 
 .nav-link.active,
@@ -739,6 +742,8 @@ ul {
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .contact-box {
@@ -750,6 +755,8 @@ ul {
   border: 1px solid var(--border-strong);
   border-radius: 1rem;
   color: var(--text);
+  max-width: 100%;
+  min-width: 0;
 }
 
 .contact-box:hover {
@@ -762,12 +769,15 @@ ul {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
 .contact-details {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  min-width: 0;
+  flex: 1;
 }
 
 .contact-label {
@@ -779,9 +789,10 @@ ul {
 }
 
 .contact-value {
-  font-size: 1.02rem;
+  font-size: clamp(0.76rem, 3.6vw, 1.02rem);
   font-weight: 800;
   letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
 }
 
 /* Footer */
@@ -836,29 +847,20 @@ ul {
     display: none;
   }
 
-  .main-nav {
-    gap: 12px;
-  }
-
-  .nav-link {
-    font-size: 0.66rem;
-    letter-spacing: 0.08em;
-  }
-
   .section {
     padding: 72px 0;
   }
 
   .about-card,
   .category-block {
-    padding: 28px 22px;
+    padding: 28px 20px;
     border-radius: 1.5rem;
   }
 
   .experience-row {
     grid-template-columns: 1fr;
     gap: 10px;
-    padding: 24px 22px;
+    padding: 24px 20px;
   }
 
   .projects-grid {
@@ -866,11 +868,16 @@ ul {
   }
 
   .contact-banner {
-    padding: 32px 24px;
+    padding: 28px 18px;
   }
 
   .contact-boxes,
   .contact-box {
     width: 100%;
+  }
+
+  .contact-box {
+    padding: 14px 16px;
+    gap: 12px;
   }
 }
