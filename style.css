@@ -225,16 +225,10 @@ ul {
   border-color: #ffffff;
 }
 
-/* Circuit & Camera Line-Art Background (About -> Footer & Subpages) */
+/* Content Area Background (About -> Footer & Subpages) */
 .content-bg-wrap {
   position: relative;
-  background-color: #050505;
-  background-image:
-    linear-gradient(to bottom, rgba(10, 10, 10, 0.92) 0%, rgba(10, 10, 10, 0.68) 12%, rgba(10, 10, 10, 0.72) 100%),
-    url("body-bg.jpg");
-  background-position: center top;
-  background-size: cover;
-  background-repeat: repeat-y;
+  background-color: var(--bg);
 }
 
 .subpage-wrap {
@@ -429,10 +423,10 @@ ul {
   line-height: 1.75;
 }
 
-/* Projects Section (3 Combined Discipline Cards) */
+/* Projects Section (2x2 Balanced Grid) */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
 }
 
@@ -461,6 +455,16 @@ ul {
 
 .card-plum {
   background: linear-gradient(135deg, rgba(111, 42, 77, 0.94) 0%, rgba(57, 21, 40, 0.94) 55%, rgba(19, 8, 14, 0.96) 100%);
+}
+
+.card-promethium {
+  background: linear-gradient(135deg, rgba(32, 30, 28, 0.96) 0%, rgba(20, 19, 18, 0.98) 55%, rgba(10, 10, 10, 1) 100%);
+  border: 1.5px solid rgba(205, 176, 128, 0.78);
+  box-shadow: 0 0 0 1px rgba(205, 176, 128, 0.22), 0 0 28px rgba(205, 176, 128, 0.14);
+}
+
+.card-promethium:hover {
+  border-color: rgba(235, 206, 158, 0.95);
 }
 
 .card-watermark {
