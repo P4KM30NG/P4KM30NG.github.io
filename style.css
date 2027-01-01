@@ -246,6 +246,7 @@ ul {
 
 .subpage-section {
   flex: 1;
+  padding: 48px 0 72px;
 }
 
 /* Shared Section Styling */
@@ -599,7 +600,7 @@ ul {
 
 /* Pure CSS Slideshow (Photography Page) */
 .slideshow-shell {
-  max-width: 1040px;
+  max-width: 720px;
   margin: 0 auto;
 }
 
@@ -607,11 +608,21 @@ ul {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  border-radius: 1.75rem;
+  border-radius: 1.25rem;
   overflow: hidden;
-  border: 1px solid var(--border-strong);
   background-color: #0a0a0a;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.slideshow-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, #0a0a0a 0%, transparent 18%, transparent 72%, #0a0a0a 100%),
+    linear-gradient(to right, #0a0a0a 0%, transparent 14%, transparent 86%, #0a0a0a 100%),
+    radial-gradient(ellipse at center, transparent 48%, rgba(10, 10, 10, 0.72) 100%);
 }
 
 .slide {
@@ -621,6 +632,7 @@ ul {
   height: 100%;
   object-fit: cover;
   opacity: 0;
+  z-index: 1;
   animation: fadeSlide 35s infinite ease-in-out;
 }
 
